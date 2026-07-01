@@ -1,0 +1,16 @@
+[project]
+name = "project3-coincap-rebuild"
+version = "0.1.0"
+description = "CoinCap pipeline project"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "duckdb>=1.0.0",
+    "pandas>=2.2.0",
+    "plotly>=5.22.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2.0",
+]

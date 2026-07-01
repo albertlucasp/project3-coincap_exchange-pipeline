@@ -1,0 +1,62 @@
+---
+title: "CoinCap Exchange Dashboard"
+author: "Albert Lucas"
+format: dashboard
+---
+
+## Row {height=70%}
+
+```{python}
+#| title: Top Exchanges by Reported Volume
+#| echo: false
+
+from pathlib import Path
+
+import pandas as pd
+import plotly.express as px
+
+analytics_path = Path("../data/analytics/top_exchanges_by_volume.csv")
+
+top_exchanges = pd.read_csv(analytics_path)
+
+fig = px.bar(
+    top_exchanges,
+    x="name",
+    y="volume_usd",
+    hover_data=["exchange_id", "trading_pairs", "exchange_url"],
+    labels={
+        "name": "Exchange",
+        "volume_usd": "Volume USD",
+        "trading_pairs": "Trading Pairs",
+        "exchange_id": "Exchange ID",
+        "exchange_url": "Exchange URL",
+    },
+    title="Top 10 Exchanges by Volume USD",
+)
+
+fig.update_layout(
+    xaxis_tickangle=-35,
+    yaxis_tickprefix="$",
+    margin={"l": 40, "r": 20, "t": 70, "b": 90},
+)
+
+fig.show()
+```
+
+## Row {height=30%}
+
+```{python}
+#| title: Analytics Dataset
+#| echo: false
+
+display_columns = [
+    "rank",
+    "name",
+    "exchange_id",
+    "volume_usd",
+    "trading_pairs",
+    "exchange_url",
+]
+
+top_exchanges[display_columns]
+```

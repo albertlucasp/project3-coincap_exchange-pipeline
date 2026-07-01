@@ -1,0 +1,44 @@
+Mental model :
+source system    
+  -> ingestion
+  -> raw storage
+  -> validation
+  -> transformation/querying
+  -> serving/dashboard
+  -> orchestration
+  -> testing
+  -> deployment
+  -> infrastructure
+
+Thinking Pattern:
+1. What are we building?
+2. Why does a DE care?
+3. What can go wrong in real life?
+4. How do we implement it?
+5. How do we test it?
+6. How do we explain it in a portfolio README?
+
+
+Rebuild roadmap:
+Phase 0: Create repo structure + README intent
+Phase 1: Fetch CoinCap API with plain Python
+Phase 2: Save raw data to CSV/JSON
+Phase 3: Add data quality checks
+Phase 4: Query with DuckDB
+Phase 5: Build dashboard output
+Phase 6: Convert scripts into Airflow DAG
+Phase 7: Run locally with Docker Compose
+Phase 8: Add tests and Makefile commands
+Phase 9: Add GitHub Actions CI
+Phase 10: Add Terraform IaC for cloud deployment
+Phase 11: Add CD deployment workflow
+Phase 12: Polish for GitHub showcase
+
+Can this pipeline rerun safely?
+Where is the raw data?
+What is the data contract?
+How do we know the data is valid?
+How do we recover from failure?
+What is configurable?
+What is observable?
+What should never be committed to Git?

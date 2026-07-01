@@ -16,6 +16,19 @@ wheels/
 .uv-cache/
 .pytest_cache/
 
+# Terraform local state and local inputs
+**/.terraform/
+*.tfstate
+*.tfstate.*
+terraform/*.tfvars
+!terraform/*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
 # Generated data
 data/raw/*
 data/processed/*

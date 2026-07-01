@@ -3,7 +3,7 @@ DOCKER ?= docker
 COMPOSE_FILE ?= docker-compose.yml
 DOCKER_COMPOSE ?= $(DOCKER) compose -f $(COMPOSE_FILE)
 
-.PHONY: extract transform validate query visualize quarto-dashboard dag-check test pipeline airflow-up airflow-down airflow-logs airflow-shell
+.PHONY: extract transform validate query visualize quarto-dashboard dag-check test pipeline terraform-fmt terraform-init terraform-validate terraform-plan terraform-apply terraform-destroy airflow-up airflow-down airflow-logs airflow-shell
 
 extract:
 	PYTHONPATH=src uv run python -m coincap_rebuild.extract
@@ -30,6 +30,24 @@ test:
 	PYTHONPATH=src uv run --group dev pytest -q
 
 pipeline: extract transform validate query visualize
+
+terraform-fmt:
+	terraform -chdir=terraform fmt -recursive
+
+terraform-init:
+	terraform -chdir=terraform init
+
+terraform-validate:
+	terraform -chdir=terraform validate
+
+terraform-plan:
+	terraform -chdir=terraform plan
+
+terraform-apply:
+	terraform -chdir=terraform apply
+
+terraform-destroy:
+	terraform -chdir=terraform destroy
 
 airflow-up:
 	mkdir -p logs plugins

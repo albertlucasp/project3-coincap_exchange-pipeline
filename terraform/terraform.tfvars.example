@@ -1,0 +1,15 @@
+aws_region   = "us-east-1"
+project_name = "project3-coincap-rebuild"
+environment  = "dev"
+
+# Keep false while learning. If true, terraform destroy can delete a non-empty bucket.
+force_destroy_data_lake = false
+
+# Optional cost guardrail. Leave empty to skip creating an AWS Budget.
+monthly_budget_alert_email = ""
+monthly_budget_amount_usd  = "5"
+
+# Optional GitHub Actions deploy identity.
+# Use the classic subject format before enabling it:
+# github_oidc_subject = "repo:YOUR_GITHUB_USERNAME/project3-coincap-rebuild:ref:refs/heads/main"
+github_oidc_subject = ""
